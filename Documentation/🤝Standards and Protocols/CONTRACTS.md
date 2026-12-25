@@ -94,3 +94,36 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
 | SCPI (Standard Commands for Programmable Instruments) | the commands bound to controls |
 | MQTT | control topics |
+
+## HTTP requests of the running panel
+
+Where a second path is given, the app tries it after the first.
+
+| Request | Use | Kept by |
+|---|---|---|
+| `GET /api/instrument/panel?model=` then `/api/os/instrument/panel` | the panels a device presents (`panels[]`) | `js/runner.js:59`, `js/touchPanel/openSave.js:145` |
+| `GET /api/instrument/status?protocol=&resource=&model=&serial=` | the state of one box | `js/runner.js:74` |
+| `GET /api/instrument/api?model=&family=` then `/api/os/instrument/api` | the variables of a model | `js/runner.js:657` |
+| `GET /api/bim/parts/{id}` | a BIM part and its panel template | `js/devicePanel.js:629` |
+| `GET /api/os/captures/reads?device=&since=&limit=8000` | the recorded readings | `js/runner.js:679` |
+| `GET /FrontEnd/api/tree.json` then `/api/os/tree/FrontEnd` | the widget looks | `js/lookLibrary.js:15` |
+
+## Run page (`run.html`)
+
+| Item | Contract | Kept by |
+|---|---|---|
+| Query | `model`, `family`, `serial`, `resource`, `protocol`, `placement`, `page`, `bim`, `embed=1`, `preview=1`, `frame`, `tabs=0` | `js/devicePanel.js:586`, `js/runner.js:742` |
+| A box with a serial, opened on its own | goes to `/APK%3AOS/index.html?solo=Device_Consoles&device=<serial>` | `js/devicePanel.js:615` |
+| Host message in | `{type:'apk:run-frame', frame}` | `js/runner.js:769` |
+| Messages out | `{type:'apk:run-ready' \| 'apk:run-page', frame, page}` | `js/runner.js:753`, `:846` |
+
+## Other window messages and files
+
+| Item | Contract | Kept by |
+|---|---|---|
+| `/FrontEnd/apkos-frame-host.html` | sends `apkos:frame-host-ready`; receives `{type:'apkos:render-frame', layoutJson, filePath}` | `js/touchPanel/tableFrame.js:184` |
+| To the OS shell | `{apkos:'device', action:'open-console', prefix, label}` | `js/touchPanel/variables.js:289` |
+| Downloads and open | block `.json`, `.ifc` twin, `<name>.frame.json`; open takes all three | `js/touchPanel/tableFrame.js:168`, `:227` |
+| Readings file name | `<model>_<serial or resource>_<what>_<time>` | `js/everythingView.js:37` |
+| Browser storage | `localStorage` `apk.everything.logTime` (`0` = linear time) | `js/everythingView.js:148` |
+| `config/discovered.json` | also `panel_wait_ms` and `saved_wait_ms` | `js/touchPanel/openSave.js:73` |
