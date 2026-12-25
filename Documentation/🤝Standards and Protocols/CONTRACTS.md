@@ -127,3 +127,33 @@ Where a second path is given, the app tries it after the first.
 | Readings file name | `<model>_<serial or resource>_<what>_<time>` | `js/everythingView.js:37` |
 | Browser storage | `localStorage` `apk.everything.logTime` (`0` = linear time) | `js/everythingView.js:148` |
 | `config/discovered.json` | also `panel_wait_ms` and `saved_wait_ms` | `js/touchPanel/openSave.js:73` |
+
+## Payload details
+
+| Item | Contract | Kept by |
+|---|---|---|
+| direct control | a widget with `direct.topic` publishes `{"value": X}` to that topic, not retained | [`js/runPanel.js:48`](../../js/runPanel.js#L48) |
+| arguments | each argument publishes `{"value": v}` to `<parent>/Input/<name>` before the fire | [`js/runPanel.js:61`](../../js/runPanel.js#L61) |
+| handler fields | `enable, komand_type, command, model, input_name, sub_path, converter, readback, target, params` | [`js/runPanel.js:30`](../../js/runPanel.js#L30) |
+| lamp State payload | `{"value": [...], "at": ms}`, QoS 1, retained | [`js/runner.js:183`](../../js/runner.js#L183) |
+| saved panel | `{kind: "touch_panel", saved_at, link, placement, frames: [{path, content}], block}`, QoS 1, retained; identity is serial, else `deviceId` | [`js/savedPanel.js:63`](../../js/savedPanel.js#L63) [`js/savedPanel.js:51`](../../js/savedPanel.js#L51) |
+| `broker_urls` | `{ws_origin}` and `{host}` are replaced | [`js/runPanel.js:233`](../../js/runPanel.js#L233) |
+| block extras | `screenPreset`, `theme`, `savedLooks`, `pages`, `deviceId` | [`js/touchPanelHost.js:11`](../../js/touchPanelHost.js#L11) |
+
+## IFC and hashes
+
+`APK_TouchPanelLayout` holds PanelId, ScreenPreset, ResolutionWidth, ResolutionHeight, Pages, Controls, Theme, LayoutHash and DeviceId ([`js/touchPanelIfc.js:129`](../../js/touchPanelIfc.js#L129)). `LayoutHash` is `sha1:` of the sorted-key JSON of pages, widgets, theme, savedLooks, width and height ([`js/touchPanelIfc.js:51`](../../js/touchPanelIfc.js#L51)). `touchPanelFromIfc` returns a panel with no controls ([`js/touchPanelIfc.js:160`](../../js/touchPanelIfc.js#L160)).
+
+## Editing gesture
+
+A press held 600 ms with at most 4 px movement copies a control ([`js/copyControl.js:12`](../../js/copyControl.js#L12)).
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, config/discovered.json, run.html, js/touchPanelHost.js, js/savedPanel.js, js/runPanel.js, js/touchPanelIfc.js, js/copyControl.js; parts of js/runner.js, js/devicePanel.js, js/touchPanelApp.js and js/touchPanel/tableFrame.js; a pattern search (not a read) over the other js files.
+
+Not read: js/controls.js, js/everything.js, js/everythingView.js, js/frameExport.js, js/library.js, js/lookLibrary.js, js/palettes.js, js/tracePanel.js, js/bimLibrary.js, js/touchPanel/{common,events,looks,openSave,pages,screens,surface,variables,wires}.js, the rest of the partly read files, index.html, css/*, package.json, scripts/vendor-ifc.mjs, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
