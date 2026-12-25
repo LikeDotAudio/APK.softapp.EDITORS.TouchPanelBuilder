@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — EDITORS.TouchPanelBuilder |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITORS.TouchPanelBuilder — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | Touch Panel Builder — user manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITORS.TouchPanelBuilder |
 <!-- /wiki:index -->

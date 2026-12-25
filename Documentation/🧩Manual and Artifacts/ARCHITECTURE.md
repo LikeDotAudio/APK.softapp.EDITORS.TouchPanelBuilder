@@ -8,7 +8,12 @@ How the designer is built: one page (`index.html`) and one app class over a set 
 
 | Module | Role | Pure? |
 |---|---|---|
-| `js/touchPanelApp.js` | The app: device / variable columns, the glass, page tabs, wires, the schedule and its editors, the Look Library, engine glass and preview, grab bags, open / save. | DOM |
+| `js/touchPanelApp.js` | The app class; it mixes in the parts below (ROAD-3766). | DOM |
+| `js/touchPanel/` | `events`, `looks`, `openSave`, `pages`, `surface`, `tableFrame`, `variables`, `wires` (DOM mixins); `common`, `screens` (shared helpers). | mixed |
+| `js/everything.js`, `js/everythingView.js` | One meter and one trend for each answer of a unit, on the running panel. | yes / DOM |
+| `js/tracePanel.js` | The trace page of a monitoring box (ROAD-3516). | yes |
+| `js/touchPanelIfc.js` | The panel device as IFC4X3_ADD2 (ROAD-3583). | yes |
+| `js/bimLibrary.js` | The BIM library picker client. | DOM |
 | `js/library.js` | The control library: instrument catalogue and per-model variables (WEB.OsApi), the bench and its liveness (BIM `/api/bim/instances`, else `/api/devices`). | yes |
 | `js/palettes.js` | A device's palette: Set / Do / Rig / Get (Nab under Get) → sub-categories; grab bags; the default whole-device filter; its ins and outs. | yes |
 | `js/controls.js` | The stand-in controls (fader, knob, button, meter, tile, readout, LTP, MDP, CMDP, VU, selector, rig, nab), drawn from CSS variables; style and behaviour field lists; style presets. | yes |
@@ -54,4 +59,4 @@ A control's effective style is `theme.base ⊕ theme.style ⊕ widget.style` (`e
 
 ## Tests
 
-`npm test` — node's own runner over `tests/*.test.mjs` (73 at the time of writing): library and liveness, palettes against the real 34401A / 33220A api.json, looks and hardware variety, push-and-hold, frame export / import and round trips through devicePanel, host@1 round trips, the discovered panel, the runner's wire format, saved panels.
+`npm test` — node's own runner over `tests/*.test.mjs` (140 at the time of writing): library and liveness, palettes against the real 34401A / 33220A api.json, looks and hardware variety, push-and-hold, frame export / import and round trips through devicePanel, host@1 round trips, the discovered panel, the runner's wire format, saved panels.
